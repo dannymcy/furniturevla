@@ -72,7 +72,7 @@
                           <span class="author-block">
                             <a href="https://www.merl.com/people/chori" target="_blank">Chiori Hori</a><sup>1†</sup>,</span>
                             <span class="author-block">
-                              <a href="https://scholar.google.com/citations?user=KoO7Z04AAAAJ&hl=en" target="_blank">Diego Romeres</a><sup>1</sup></span>
+                              <a href="https://scholar.google.com/citations?user=KoO7Z04AAAAJ&hl=en" target="_blank">Diego Romeres</a><sup>4‡</sup></span>
                   </span>
                   </div>
 
@@ -80,8 +80,9 @@
                     <span class="author-block" style="margin-top: 5px;">
                       <sup>1</sup> Mitsubishi Electric Research Laboratories&emsp;
                       <sup>2</sup> University of Oxford&emsp;
-                      <sup>3</sup> UNC Chapel Hill<br>
-                      <sup>†</sup> Corresponding author
+                      <sup>3</sup> UNC Chapel Hill&emsp;
+                      <sup>4</sup> Amazon<br>
+                      <sup>†</sup> Corresponding author&emsp;<sup>‡</sup> Work done while at MERL
                     </span>
                   </div>
                   <br>
@@ -202,16 +203,18 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Current work on robot furniture assembly mostly focuses on toy-scale settings or single-arm manipulation. 
-            We introduce <b>FurnitureVLA</b>, the first systematic study of real-scale bimanual furniture assembly using Vision-Language-Action models (VLAs). 
-            We formalize the task, develop a scalable simulation pipeline for expert data generation and evaluation, 
-            and build a VR teleoperation system for single-operator bimanual control to collect high-quality real-world demonstrations. 
-            To address extreme long-horizon assembly with up to 7 subtasks and 1550 control steps, we propose a progress-enhanced VLA, 
-            finetuned on semantically grounded subtasks, that jointly predicts actions and a continuous progress signal, 
-            enabling automatic subtask transitions and reducing compounding errors during inference. 
-            We further study perception and control design factors that critically affect precision in real-scale assembly. 
-            FurnitureVLA improves average simulation success from 48% to 80% compared to baselines across three furniture types, 
-            with an additional 21% gain from our design factor study. We validate on a real Kinova Gen3 platform with only 16% drop on the hardest task.    
+            Current work on robot furniture assembly mostly focuses on toy-scale settings or single-arm manipulation.
+            We introduce <b>FurnitureVLA</b>, the first systematic study of real-scale bimanual furniture assembly using Vision-Language-Action models (VLAs).
+            We formalize the task, develop a simulation pipeline for expert data generation and evaluation,
+            and build a VR teleoperation system for single-operator collection of high-quality real-world bimanual demonstrations.
+            To address extreme long-horizon assembly with up to 7 subtasks and 1550 control steps, we propose a progress-enhanced VLA,
+            finetuned on semantically grounded subtasks, that jointly predicts actions and a continuous progress signal,
+            enabling automatic subtask transitions and reducing compounding errors.
+            Across three furniture types, FurnitureVLA raises average simulation success from 48% for monolithically finetuned &pi;<sub>0.5</sub> to 80%, comparable to oracle baselines.
+            We then ask what improves assembly success and what bounds it: perception and control design choices account for a 22% relative gain,
+            while physical execution, not coordination, is the main limit, with 65% success at half the alignment tolerance.
+            On a real Kinova Gen3 platform, the hardest IVAR chair drops only 16% in absolute success from simulation, while finetuned &pi;<sub>0.5</sub> reaches 0%,
+            and simulation co-training raises success on the LACK side table from 73% to 93%.
           </p>
         </div>
       </div>
